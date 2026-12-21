@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YEA Teens — расписание: 10 занятий по неделям</title>
+<meta name="description" content="YEA Teens: расписание курса «Свой проект с ИИ» — недели, занятия, даты и результат каждого шага.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f8f8f8; --fog:#f1f1f1; --ink:#161616; --ink-soft:#232323;
+  --graphite:#3c3a3e; --stone:#5f5d62; --silver:#c9c7cc;
+  --ember:#ff6436; --ember-ink:#c84318; --white:#ffffff;
+  --display:"Oswald","Arial Narrow",Impact,sans-serif;
+  --body:"Inter","Segoe UI",Arial,sans-serif;
+  --mono:"IBM Plex Mono","Consolas",monospace;
+  --pad:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important; transition:none!important} }
+body{margin:0; background:var(--paper); color:var(--ink); font-family:var(--body); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden}
+h1,h2,h3{font-family:var(--display); font-weight:600; text-transform:uppercase; letter-spacing:.005em; margin:0}
+p{margin:0}
+.sr-only{position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0}
+
+.weeks{max-width:1180px; margin:0 auto; padding:clamp(22px,3.5vw,42px) var(--pad) clamp(40px,6vw,72px)}
+.week{scroll-margin-top:16px}
+.week + .week{margin-top:clamp(30px,4.4vw,50px)}
+
+.week-head{display:flex; align-items:flex-end; gap:clamp(10px,1.8vw,20px); border-bottom:2px solid var(--ink); padding-bottom:11px; margin-bottom:14px}
+.week-num{flex:0 0 auto; font-family:var(--display); font-weight:700; font-size:clamp(46px,6.4vw,76px); line-height:.78; letter-spacing:.01em; color:transparent; -webkit-text-stroke:2px var(--ember-ink); padding-bottom:3px}
+@supports not (-webkit-text-stroke:1px black){ .week-num{color:var(--ember-ink)} }
+.week-headmain{min-width:0; flex:1 1 auto; padding-bottom:1px}
+.week-meta{display:flex; flex-wrap:wrap; align-items:center; gap:5px 9px; margin-bottom:6px; font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); line-height:1.35}
+.week-label{white-space:nowrap; color:var(--graphite)}
+.week-date{display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px; color:var(--ink); background:var(--white); border:1px solid var(--silver); padding:4px 9px; letter-spacing:.035em; font-size:11px; text-transform:none}
+.week-note{color:var(--ember-ink); font-weight:600}
+.week-title{font-size:clamp(21px,2.9vw,32px); line-height:1.04; letter-spacing:-.004em; text-wrap:balance}
+
+.cards{display:grid; gap:12px; align-items:stretch}
+.cards--two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards--four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards--one,.cards--demo{grid-template-columns:1fr}
+
+.card{position:relative; isolation:isolate; overflow:hidden; display:flex; flex-direction:column; gap:9px; min-width:0; background:var(--white); border:1px solid var(--silver); padding:16px 16px 14px; transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease}
+@media (hover:hover){
+  .card:hover{border-color:var(--ink); transform:translate(-2px,-2px); box-shadow:4px 4px 0 var(--ink)}
+  .card--demo:hover{box-shadow:4px 4px 0 var(--ember)}
+}
+.card--theory{border-top:3px solid var(--ink); padding-top:14px}
+.card-top{position:relative; z-index:2; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap}
+.card-num{font-family:var(--mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--stone); line-height:1.3}
+.card-tag{font-family:var(--mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase; padding:3px 8px; border:1px solid var(--silver); background:var(--paper); color:var(--graphite); white-space:nowrap; line-height:1.25}
+.card-tag--theory{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.card-tag--own{background:var(--ember); border-color:var(--ember); color:var(--ink); font-weight:600}
+.card-tag--demo{background:var(--ink); border-color:var(--ink); color:var(--paper)}
+.card-watermark{position:absolute; z-index:0; right:8px; top:30px; font-family:var(--display); font-weight:700; font-size:92px; line-height:.72; color:var(--ink); opacity:.05; pointer-events:none; user-select:none}
+.card-title{position:relative; z-index:1; font-size:clamp(19px,1.9vw,23px); line-height:1.08; text-wrap:balance; max-width:19ch}
+.card-title .nowrap{white-space:nowrap}
+.card-desc{position:relative; z-index:1; color:var(--graphite); font-size:14.5px; line-height:1.48; max-width:56ch}
+.card-result{position:relative; z-index:1; margin-top:auto; padding-top:10px; border-top:1px dashed var(--silver); font-size:13px; font-weight:600; line-height:1.35; color:var(--ink)}
+.card-result span{display:block; margin-bottom:3px; font-family:var(--mono); font-size:10px; font-weight:400; letter-spacing:.08em; text-transform:uppercase; color:var(--stone)}
+.card-tags{position:relative; z-index:1; display:flex; flex-wrap:wrap; gap:5px}
+.card-tags span{font-family:var(--mono); font-size:10px; line-height:1.25; color:var(--graphite); border:1px solid var(--silver); border-radius:999px; padding:3px 9px; background:var(--white); white-space:nowrap}
+
+/* одна широкая карточка */
+.cards--one .card{padding:clamp(18px,2.2vw,24px)}
+.cards--one .card-title{font-size:clamp(22px,2.4vw,28px); max-width:24ch}
+.cards--one .card-desc{max-width:70ch; font-size:15px}
+.cards--one .card-tags span{font-size:10px}
+
+/* Demo Day */
+.card--demo{background:var(--ink); border-color:var(--ink); color:var(--paper); padding:clamp(20px,3vw,30px); min-height:195px}
+.card--demo .card-num{color:rgba(248,248,248,.78); font-size:10.5px}
+.card--demo .card-title{font-size:clamp(26px,3.6vw,40px); line-height:1.02; max-width:30ch; color:var(--paper)}
+.card--demo .card-desc{font-size:clamp(14.5px,1.6vw,16px); line-height:1.5; color:rgba(248,248,248,.84); max-width:62ch}
+.card--demo .card-result{border-top-color:rgba(255,255,255,.3); color:var(--paper); font-size:14px}
+.card--demo .card-result span{color:rgba(248,248,248,.65)}
+.card--demo .card-tags span{background:transparent; color:rgba(248,248,248,.86); border-color:rgba(255,255,255,.32); font-size:10px}
+.card--demo .card-watermark{color:var(--ember); opacity:.22; font-size:170px; top:8px; right:18px; line-height:.72}
+
+/* ---------- Адаптив ---------- */
+@media (max-width:1100px){
+  .week-title{font-size:clamp(21px,2.9vw,30px)}
+}
+@media (max-width:720px){
+  .cards--two,.cards--four{grid-template-columns:1fr}
+  .week-head{align-items:flex-start; gap:10px; padding-bottom:10px; margin-bottom:12px}
+  .week-num{font-size:46px; -webkit-text-stroke-width:1.8px; padding-bottom:1px}
+  .week-meta{gap:5px 7px; font-size:10.5px; margin-bottom:5px}
+  .week-date{font-size:10.5px; padding:3px 8px}
+  .week-title{font-size:22px; line-height:1.06}
+  .cards{gap:10px}
+  .card{padding:15px 14px 13px; gap:8px}
+  .card-title{font-size:22px; max-width:100%}
+  .card-desc{font-size:14.5px}
+  .card-watermark{font-size:84px; top:30px}
+  .card-result{font-size:13px}
+  .card-tags span{font-size:10px}
+  .cards--one .card-title{font-size:24px}
+  .cards--one .card-desc{font-size:14.5px}
+  .card--demo{padding:20px 16px 18px; min-height:0}
+  .card--demo .card-title{font-size:28px}
+  .card--demo .card-desc{font-size:14.5px}
+  .card--demo .card-watermark{font-size:120px; right:8px; top:16px; opacity:.10}
+}
+@media (max-width:380px){
+  .week-num{font-size:40px}
+  .week-title{font-size:20px}
+  .card-title{font-size:20px}
+  .card{padding:14px 13px 12px}
+}
+@media print{
+  body{background:#fff}
+  .week{break-inside:avoid}
+  .card{break-inside:avoid}
+  .weeks{padding:0}
+}
+</style>
+</head>
+<body>
+<main class="weeks">
+  <h1 class="sr-only">YEA Teens — расписание курса «Свой проект с ИИ»</h1>
+  
+  <section class="week week--00" id="week-00" aria-labelledby="week-00-title">
+    <header class="week-head">
+      <div class="week-num" aria-hidden="true">00</div>
+      <div class="week-headmain">
+        <div class="week-meta">
+          <span class="week-label">1 неделя из 5</span>
+          <span class="week-date">21.12.2026, понедельник <span class="week-note">— старт пробного</span></span>
+        </div>
+        <h2 class="week-title" id="week-00-title">Теория и старт: ИИ-напарник</h2>
+      </div>
+    </header>
+    <div class="cards cards--two">
+      <article class="card card--theory" data-lesson="00">
+        <div class="card-top">
+          <span class="card-num">Занятие 00</span>
+          <span class="card-tag card-tag--theory">Теория</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">00</div>
+        <h3 class="card-title">Теория: как всё устроено</h3>
+        <p class="card-desc">Кто такой ИИ-помощник, как он думает и почему его нужно проверять. Простыми словами, без кода.</p>
+        <div class="card-result"><span>Результат</span>Понимаю, как работать с ИИ-помощником</div>
+        <div class="card-tags"><span>простыми словами</span><span>примеры из жизни</span><span>вопросы и ответы</span></div>
+      </article>
+      <article class="card card--tools" data-lesson="01">
+        <div class="card-top">
+          <span class="card-num">Занятие 01</span>
+          <span class="card-tag card-tag--tools">Инструмент</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">01</div>
+        <h3 class="card-title">ИИ-напарник: как он думает</h3>
+        <p class="card-desc">Знакомимся с ИИ-помощником: у него есть «мозг», «руки» и «память». Первое задание — собрать страницу с роликами и плеером.</p>
+        <div class="card-result"><span>Результат</span>Первая версия видеохостинга: ролики и плеер</div>
+        <div class="card-tags"><span>показ</span><span>первое задание</span><span>проверка</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="week week--01" id="week-01" aria-labelledby="week-01-title">
+    <header class="week-head">
+      <div class="week-num" aria-hidden="true">01</div>
+      <div class="week-headmain">
+        <div class="week-meta">
+          <span class="week-label">1 неделя из 5</span>
+          <span class="week-date">23.12.2026, среда <span class="week-note">— старт полного курса</span></span>
+        </div>
+        <h2 class="week-title" id="week-01-title">Суперсилы: команды, MCP и аудит</h2>
+      </div>
+    </header>
+    <div class="cards cards--four">
+      <article class="card card--tools" data-lesson="02">
+        <div class="card-top">
+          <span class="card-num">Занятие 02</span>
+          <span class="card-tag card-tag--tools">Инструмент</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">02</div>
+        <h3 class="card-title">Скиллы: прокачка ИИ</h3>
+        <p class="card-desc">Подключаем готовые умения помощника: вкус дизайнера и аккуратность. Переделываем страницу, чтобы было красиво и удобно на телефоне.</p>
+        <div class="card-result"><span>Результат</span>Красивая страница: стиль, поиск и фильтр</div>
+        <div class="card-tags"><span>готовые умения</span><span>красиво и удобно</span><span>самопроверка</span></div>
+      </article>
+      <article class="card card--tools" data-lesson="03">
+        <div class="card-top">
+          <span class="card-num">Занятие 03</span>
+          <span class="card-tag card-tag--tools">Инструмент</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">03</div>
+        <h3 class="card-title">Волшебные кнопки: свои команды</h3>
+        <p class="card-desc">Сохраняем удачное задание как кнопку и запускаем его одним словом. Три кнопки для своего видеохостинга.</p>
+        <div class="card-result"><span>Результат</span>2–3 свои кнопки-команды</div>
+        <div class="card-tags"><span>шаблон</span><span>одно слово</span><span>автоматизация</span></div>
+      </article>
+      <article class="card card--tools" data-lesson="04">
+        <div class="card-top">
+          <span class="card-num">Занятие 04</span>
+          <span class="card-tag card-tag--tools">Инструмент</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">04</div>
+        <h3 class="card-title">Розетка для помощника (MCP)</h3>
+        <p class="card-desc">Подключаем к помощнику настоящий каталог видео. Теперь он сам добавляет ролик и меняет обложку — без кода.</p>
+        <div class="card-result"><span>Результат</span>Новый ролик в каталоге</div>
+        <div class="card-tags"><span>аналогия</span><span>до и после</span><span>наблюдение</span></div>
+      </article>
+      <article class="card card--tools" data-lesson="05">
+        <div class="card-top">
+          <span class="card-num">Занятие 05</span>
+          <span class="card-tag card-tag--tools">Инструмент</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">05</div>
+        <h3 class="card-title">Охота за ошибками</h3>
+        <p class="card-desc">Ищем ошибки по простому списку, чиним самое важное и проверяем ещё раз. Правила проекта записываем в памятку.</p>
+        <div class="card-result"><span>Результат</span>Отчёт: нашли → починили → проверили</div>
+        <div class="card-tags"><span>список проверки</span><span>сначала важное</span><span>проверка в паре</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="week week--02" id="week-02" aria-labelledby="week-02-title">
+    <header class="week-head">
+      <div class="week-num" aria-hidden="true">02</div>
+      <div class="week-headmain">
+        <div class="week-meta">
+          <span class="week-label">2 неделя из 5</span>
+          <span class="week-date">30.12.2026, среда </span>
+        </div>
+        <h2 class="week-title" id="week-02-title">Упаковка: программа и запуск</h2>
+      </div>
+    </header>
+    <div class="cards cards--two">
+      <article class="card card--tools" data-lesson="06">
+        <div class="card-top">
+          <span class="card-num">Занятие 06</span>
+          <span class="card-tag card-tag--tools">Инструмент</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">06</div>
+        <h3 class="card-title">Сайт → программа</h3>
+        <p class="card-desc">Собираем из сайта настоящую программу для компьютера — с иконкой и установкой в один клик.</p>
+        <div class="card-result"><span>Результат</span>Свой установщик .exe</div>
+        <div class="card-tags"><span>по шагам</span><span>сборка</span><span>проверка запуска</span></div>
+      </article>
+      <article class="card card--tools" data-lesson="07">
+        <div class="card-top">
+          <span class="card-num">Занятие 07</span>
+          <span class="card-tag card-tag--tools">Инструмент</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">07</div>
+        <h3 class="card-title">Страница и запуск в интернете</h3>
+        <p class="card-desc">Делаем красивую страницу о видеохостинге и выкладываем всё в интернет. Получаем живые ссылки.</p>
+        <div class="card-result"><span>Результат</span>Страница и видеохостинг по ссылке</div>
+        <div class="card-tags"><span>структура страницы</span><span>публикация</span><span>проверка на телефоне</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="week week--03" id="week-03" aria-labelledby="week-03-title">
+    <header class="week-head">
+      <div class="week-num" aria-hidden="true">03</div>
+      <div class="week-headmain">
+        <div class="week-meta">
+          <span class="week-label">3 неделя из 5</span>
+          <span class="week-date">06.01.2027, среда </span>
+        </div>
+        <h2 class="week-title" id="week-03-title">Команда агентов</h2>
+      </div>
+    </header>
+    <div class="cards cards--one">
+      <article class="card card--tools" data-lesson="08">
+        <div class="card-top">
+          <span class="card-num">Занятие 08</span>
+          <span class="card-tag card-tag--tools">Инструмент</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">08</div>
+        <h3 class="card-title">Ты — босс,<br><span class="nowrap">помощники — команда</span></h3>
+        <p class="card-desc">Делим большую задачу на роли: дизайнер, редактор, проверяющий. Ты ставишь задачи и принимаешь работу.</p>
+        <div class="card-result"><span>Результат</span>Готовый комплект проекта</div>
+        <div class="card-tags"><span>разделение задач</span><span>роли</span><span>приёмка</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="week week--04" id="week-04" aria-labelledby="week-04-title">
+    <header class="week-head">
+      <div class="week-num" aria-hidden="true">04</div>
+      <div class="week-headmain">
+        <div class="week-meta">
+          <span class="week-label">4 неделя из 5</span>
+          <span class="week-date">13.01.2027, среда </span>
+        </div>
+        <h2 class="week-title" id="week-04-title">Свой проект</h2>
+      </div>
+    </header>
+    <div class="cards cards--two">
+      <article class="card card--own" data-lesson="09">
+        <div class="card-top">
+          <span class="card-num">Занятие 09</span>
+          <span class="card-tag card-tag--own">Свой проект</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">09</div>
+        <h3 class="card-title">Мой проект: идея и первая версия</h3>
+        <p class="card-desc">Выбираем свою идею. Оставляем самое главное (правило 80/20) и собираем первую рабочую версию.</p>
+        <div class="card-result"><span>Результат</span>Первая версия проекта и план</div>
+        <div class="card-tags"><span>мозговой штурм</span><span>самое главное</span><span>план</span></div>
+      </article>
+      <article class="card card--own" data-lesson="10">
+        <div class="card-top">
+          <span class="card-num">Занятие 10</span>
+          <span class="card-tag card-tag--own">Свой проект</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">10</div>
+        <h3 class="card-title">Мой проект: доводка и оформление</h3>
+        <p class="card-desc">Доводим проект, красиво оформляем и готовим рассказ на 5 минут. Портфолио и репетиция.</p>
+        <div class="card-result"><span>Результат</span>Проект по ссылке и защита</div>
+        <div class="card-tags"><span>проверка</span><span>рассказ на 5 минут</span><span>советы 2+1</span></div>
+      </article>
+    </div>
+  </section>
+  <section class="week week--05" id="week-05" aria-labelledby="week-05-title">
+    <header class="week-head">
+      <div class="week-num" aria-hidden="true">05</div>
+      <div class="week-headmain">
+        <div class="week-meta">
+          <span class="week-label">5 неделя из 5</span>
+          <span class="week-date">15.01.2027, пятница <span class="week-note">— Demo Day</span></span>
+        </div>
+        <h2 class="week-title" id="week-05-title">Demo Day</h2>
+      </div>
+    </header>
+    <div class="cards cards--demo">
+      <article class="card card--demo">
+        <div class="card-top">
+          <span class="card-num">5 неделя из 5 · 15.01.2027</span>
+          <span class="card-tag card-tag--demo">Финал</span>
+        </div>
+        <div class="card-watermark" aria-hidden="true">★</div>
+        <h3 class="card-title">Demo Day: показ родителям, друзьям и одногрупникам</h3>
+        <p class="card-desc">5 минут на проект, QR-код на страницу, бейджи, грамота и добрые советы.</p>
+        <div class="card-result"><span>Результат</span>Защита проекта, грамота и общее фото (с согласия)</div>
+        <div class="card-tags"><span>5 минут</span><span>QR-код</span><span>родители, друзья и одногруппники</span></div>
+      </article>
+    </div>
+  </section>
+</main>
+</body>
+</html>
